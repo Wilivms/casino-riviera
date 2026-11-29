@@ -1,0 +1,12 @@
+{
+  "name": "Basic Strategy Master",
+  "symbol": "RVBDG",
+  "description": "Twenty blackjack decisions in a run, all optimal",
+  "image": "https://raw.githubusercontent.com/Wilivms/casino-riviera/main/web/public/badges/3.png",
+  "attributes": [
+    {
+      "trait_type": "badge_id",
+      "value": 3
+    }
+  ]
+}

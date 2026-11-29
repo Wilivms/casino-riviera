@@ -1,0 +1,12 @@
+{
+  "name": "Table Shark",
+  "symbol": "RVBDG",
+  "description": "Finished first in a poker arena",
+  "image": "https://raw.githubusercontent.com/Wilivms/casino-riviera/main/web/public/badges/6.png",
+  "attributes": [
+    {
+      "trait_type": "badge_id",
+      "value": 6
+    }
+  ]
+}

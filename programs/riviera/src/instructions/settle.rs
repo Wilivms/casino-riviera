@@ -80,7 +80,7 @@ pub fn handle_reveal_and_settle<'info>(ctx: Context<'info, RevealAndSettle<'info
     require!(ctx.accounts.shoe.status >= SHOE_LOCKED, RivieraError::WrongShoeState);
     check_zero_sum(&args.deltas, args.house_delta, args.rake)?;
     if ctx.accounts.table.game == GAME_POKER {
-        require!(args.house_delta == 0, RivieraError::HouseAtPoker);
+        require!(args.house_delta == 0 || ctx.accounts.table.house_plays, RivieraError::HouseAtPoker);
         require!(args.rake <= ctx.accounts.table.rake_cap, RivieraError::InvalidRake);
     } else {
         require!(args.rake == 0, RivieraError::InvalidRake);

@@ -6,7 +6,7 @@ use anchor_spl::token_interface::{transfer_checked, Mint, TokenAccount, Transfer
 
 use crate::constants::*;
 use crate::error::RivieraError;
-use crate::events::AgentRegistered;
+use crate::events::{AgentRegistered, SessionProved};
 use crate::state::{Agent, GlobalConfig, Profile, MAX_AGENT_ID};
 
 fn init_profile(profile: &mut Profile, player: Pubkey, kind: u8, bump: u8, season: u16) -> Result<()> {
@@ -148,4 +148,14 @@ pub fn handle_sweep_agent(ctx: Context<AgentFunds>) -> Result<()> {
         amount,
         CHIP_DECIMALS,
     )
+}
+
+#[derive(Accounts)]
+pub struct ProveSession<'info> {
+    pub player: Signer<'info>,
+}
+
+pub fn handle_prove_session(ctx: Context<ProveSession>, nonce: [u8; 32]) -> Result<()> {
+    emit!(SessionProved { player: ctx.accounts.player.key(), nonce, slot: Clock::get()?.slot });
+    Ok(())
 }

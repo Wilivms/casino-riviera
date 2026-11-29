@@ -45,8 +45,8 @@ describe("poker evaluator", () => {
     expect(sc("AS", "2D", "3C", "4H", "5S", "KD", "QC")).toBeLessThan(sc("2S", "3D", "4C", "5H", "6S", "KD", "QC"));
     expect(sc("AH", "AD", "KC", "KH", "QS", "QD", "2C")).toBe(sc("AH", "AD", "KC", "KH", "QS", "3D", "2C"));
     expect(poker.handName(sc("AS", "KS", "QS", "JS", "10S"))).toBe("royal flush");
-    expect(poker.handNameFr(sc("KH", "KD", "KC", "2H", "2D"))).toBe("Full aux rois par les 2");
-    expect(poker.handNameFr(sc("AS", "AD", "7C", "4H", "2D"))).toBe("Paire d'as");
+    expect(poker.handName(sc("KH", "KD", "KC", "2H", "2D"))).toBe("full house, kings full of twos");
+    expect(poker.handName(sc("AS", "AD", "7C", "4H", "2D"))).toBe("pair of aces");
   });
 });
 

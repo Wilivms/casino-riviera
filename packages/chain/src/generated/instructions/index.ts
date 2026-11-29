@@ -8,6 +8,7 @@
 
 export * from './awardBadge.js';
 export * from './buyChips.js';
+export * from './cashoutPlayer.js';
 export * from './closeShoe.js';
 export * from './commitShuffle.js';
 export * from './commitShuffleVrf.js';
@@ -24,6 +25,7 @@ export * from './leaveTable.js';
 export * from './leaveTableAgent.js';
 export * from './lockEntropy.js';
 export * from './openTable.js';
+export * from './proveSession.js';
 export * from './recordQuality.js';
 export * from './registerAgent.js';
 export * from './revealAndSettle.js';
@@ -33,3 +35,4 @@ export * from './setStatus.js';
 export * from './setTableOpen.js';
 export * from './startSeason.js';
 export * from './sweepAgent.js';
+export * from './updateChipUri.js';

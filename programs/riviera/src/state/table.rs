@@ -11,6 +11,7 @@ pub struct Table {
     pub max_seats: u8,
     pub seated: u8,
     pub rake_bps: u16,
+    pub house_plays: bool,
     pub rake_cap: u64,
     pub min_buy_in: u64,
     pub max_buy_in: u64,

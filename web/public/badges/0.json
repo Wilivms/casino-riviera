@@ -1,0 +1,12 @@
+{
+  "name": "Natural x3",
+  "symbol": "RVBDG",
+  "description": "Three blackjacks in a single run",
+  "image": "https://raw.githubusercontent.com/Wilivms/casino-riviera/main/web/public/badges/0.png",
+  "attributes": [
+    {
+      "trait_type": "badge_id",
+      "value": 0
+    }
+  ]
+}

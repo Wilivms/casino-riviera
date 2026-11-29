@@ -40,6 +40,7 @@ pub struct TableParams {
     pub max_buy_in: u64,
     pub rake_bps: u16,
     pub rake_cap: u64,
+    pub house_plays: bool,
 }
 
 pub fn handle_open_table(ctx: Context<OpenTable>, table_id: u32, params: TableParams) -> Result<()> {
@@ -57,6 +58,7 @@ pub fn handle_open_table(ctx: Context<OpenTable>, table_id: u32, params: TablePa
     table.open = true;
     table.max_seats = params.max_seats;
     table.rake_bps = params.rake_bps;
+    table.house_plays = params.house_plays || params.game != GAME_POKER;
     table.rake_cap = params.rake_cap;
     table.min_buy_in = params.min_buy_in;
     table.max_buy_in = params.max_buy_in;
@@ -315,5 +317,34 @@ pub fn handle_leave_table_agent(ctx: Context<LeaveTableAgent>) -> Result<()> {
     let amount = ctx.accounts.seat.balance;
     pay_out(&mut ctx.accounts.table, &ctx.accounts.escrow, &ctx.accounts.agent_token, &ctx.accounts.mint, &ctx.accounts.token_program, amount)?;
     emit!(SeatChanged { table: ctx.accounts.table.key(), player: ctx.accounts.agent.key(), balance: amount, joined: false });
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct CashoutPlayer<'info> {
+    #[account(mut, address = global.admin @ RivieraError::NotAdmin)]
+    pub admin: Signer<'info>,
+    #[account(seeds = [GLOBAL_SEED], bump = global.bump)]
+    pub global: Box<Account<'info, GlobalConfig>>,
+    #[account(mut, seeds = [TABLE_SEED, &table.table_id.to_le_bytes()], bump = table.bump)]
+    pub table: Box<Account<'info, Table>>,
+    /// CHECK: the human player who owns the seat; receives the seat rent and must match the seat.
+    #[account(mut, address = seat.player @ RivieraError::SeatTableMismatch)]
+    pub player: UncheckedAccount<'info>,
+    #[account(mut, close = player, has_one = table, constraint = seat.kind == KIND_HUMAN @ RivieraError::SeatTableMismatch, seeds = [SEAT_SEED, table.key().as_ref(), seat.player.as_ref()], bump = seat.bump)]
+    pub seat: Box<Account<'info, Seat>>,
+    #[account(address = global.mint)]
+    pub mint: Box<InterfaceAccount<'info, Mint>>,
+    #[account(mut, token::mint = mint, token::authority = player, token::token_program = token_program)]
+    pub player_token: Box<InterfaceAccount<'info, TokenAccount>>,
+    #[account(mut, address = table.escrow)]
+    pub escrow: Box<InterfaceAccount<'info, TokenAccount>>,
+    pub token_program: Program<'info, Token2022>,
+}
+
+pub fn handle_cashout_player(ctx: Context<CashoutPlayer>) -> Result<()> {
+    let amount = ctx.accounts.seat.balance;
+    pay_out(&mut ctx.accounts.table, &ctx.accounts.escrow, &ctx.accounts.player_token, &ctx.accounts.mint, &ctx.accounts.token_program, amount)?;
+    emit!(SeatChanged { table: ctx.accounts.table.key(), player: ctx.accounts.player.key(), balance: amount, joined: false });
     Ok(())
 }

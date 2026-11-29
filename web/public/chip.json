@@ -1,0 +1,7 @@
+{
+  "name": "Riviera Chip",
+  "symbol": "CHIP",
+  "description": "Casino Riviera chip on Solana devnet. 1 SOL = 1,000 CHIP, fully backed by the program vault.",
+  "image": "https://raw.githubusercontent.com/Wilivms/casino-riviera/main/web/public/chip.png",
+  "external_url": "https://github.com/Wilivms/casino-riviera"
+}

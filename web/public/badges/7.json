@@ -1,0 +1,12 @@
+{
+  "name": "High Roller",
+  "symbol": "RVBDG",
+  "description": "Placed a bet of 500 CHIP or more",
+  "image": "https://raw.githubusercontent.com/Wilivms/casino-riviera/main/web/public/badges/7.png",
+  "attributes": [
+    {
+      "trait_type": "badge_id",
+      "value": 7
+    }
+  ]
+}

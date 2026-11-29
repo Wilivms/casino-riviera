@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": {
+      "root": "web/",
+      "framework": "nextjs",
+      "installCommand": "cd .. && pnpm install --frozen-lockfile",
+      "buildCommand": "cd .. && pnpm -r --filter \"./packages/*\" run build && cd web && pnpm exec next build"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": { "service": "web" } }],
+  "daemons": {
+    "worker": {
+      "root": "worker/",
+      "entrypoint": "Dockerfile",
+      "instances": { "iad1": 1 },
+      "resources": { "requests": { "memory": "1Gi" } },
+      "terminationGracePeriodSeconds": 45,
+      "livenessProbe": { "httpGet": { "port": 8080, "path": "/healthz" }, "initialDelaySeconds": 30, "periodSeconds": 20, "timeoutSeconds": 3, "failureThreshold": 6 }
+    }
+  }
+}

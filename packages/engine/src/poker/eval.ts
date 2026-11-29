@@ -177,28 +177,3 @@ export function handName(sc: number): string {
     default: return t[0] === 14 ? "royal flush" : `straight flush to the ${one(t[0])}`;
   }
 }
-
-const RN_FR: Record<number, [string, string]> = {
-  14: ["as", "as"], 13: ["roi", "rois"], 12: ["dame", "dames"], 11: ["valet", "valets"], 10: ["10", "10"], 9: ["9", "9"],
-  8: ["8", "8"], 7: ["7", "7"], 6: ["6", "6"], 5: ["5", "5"], 4: ["4", "4"], 3: ["3", "3"], 2: ["2", "2"],
-};
-
-export function handNameFr(sc: number): string {
-  const cat = categoryOf(sc);
-  const t = tiebreaksOf(sc);
-  const de = (v: number) => (v === 14 || v === 8 ? "d'" : "de ") + RN_FR[v]![1];
-  const au = (v: number) => (v === 14 ? "à l'as" : v === 13 ? "au roi" : v === 12 ? "à la dame" : v === 11 ? "au valet" : `au ${v}`);
-  const a = t[0] ?? 2;
-  const b = t[1] ?? 2;
-  switch (cat) {
-    case 0: return `Hauteur ${RN_FR[a]![0]}`;
-    case 1: return `Paire ${de(a)}`;
-    case 2: return `Double paire, ${RN_FR[a]![1]} et ${RN_FR[b]![1]}`;
-    case 3: return `Brelan ${de(a)}`;
-    case 4: return `Quinte ${au(a)}`;
-    case 5: return `Couleur ${au(a)}`;
-    case 6: return `Full aux ${RN_FR[a]![1]} par les ${RN_FR[b]![1]}`;
-    case 7: return `Carré ${de(a)}`;
-    default: return a === 14 ? "Quinte flush royale" : `Quinte flush ${au(a)}`;
-  }
-}

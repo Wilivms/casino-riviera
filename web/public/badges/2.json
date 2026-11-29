@@ -1,0 +1,12 @@
+{
+  "name": "River Bluff",
+  "symbol": "RVBDG",
+  "description": "Won a pot with a river raise as the underdog",
+  "image": "https://raw.githubusercontent.com/Wilivms/casino-riviera/main/web/public/badges/2.png",
+  "attributes": [
+    {
+      "trait_type": "badge_id",
+      "value": 2
+    }
+  ]
+}

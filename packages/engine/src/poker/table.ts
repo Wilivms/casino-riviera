@@ -13,7 +13,7 @@ import {
   type ShoeSupply,
 } from "../table.js";
 import { equity, equityVsRandom } from "./equity.js";
-import { evaluate, handNameFr } from "./eval.js";
+import { evaluate, handName } from "./eval.js";
 
 export const PK_SEATS = 6;
 export type PkPhase = "idle" | "pre" | "flop" | "turn" | "river" | "show";
@@ -386,13 +386,14 @@ function finalizeLeave(ctx: Ctx, i: number, reason: string): void {
   s.stack = 0;
   s.st = "leave";
   s.leftAt = ctx.now;
-  s.act = reason === "busted" ? "Plus de jetons" : "Quitte la table";
+  s.act = reason === "busted" ? "Busted" : "Left the table";
   s.leaving = false;
   const p = st.participants[peer];
   if (p) {
+    p.stack += cash;
     p.status = reason === "left" || reason === "leave_table" ? "left" : "finished";
     p.endReason = p.endReason ?? reason;
-    if (p.kind !== "bot") st.outbox.push({ type: "cashout", cashout: { peer, amount: cash, reason: p.endReason, at: ctx.now } });
+    if (p.kind !== "bot") st.outbox.push({ type: "cashout", cashout: { peer, amount: p.stack, reason: p.endReason, at: ctx.now } });
     st.outbox.push({ type: "participant_done", peer, reason: p.endReason, at: ctx.now });
     if (p.kind === "bot") delete st.participants[peer];
   }
@@ -407,7 +408,7 @@ function requestLeaveMut(ctx: Ctx, peer: string, reason: string): void {
   const s = st.seats[i]!;
   if (s.st === "in" && st.phase !== "idle" && st.phase !== "show") {
     s.st = "fold";
-    s.act = "Couché";
+    s.act = "Fold";
     s.ak += 1;
     st.need = st.need.filter((x) => x !== i);
     if (st.turn === i) afterAction(ctx, i);
@@ -485,23 +486,23 @@ function applyAction(ctx: Ctx, si: number, action: PkAction, source: string): vo
   switch (action.a) {
     case "fold":
       s.st = "fold";
-      s.act = "Couché";
+      s.act = "Fold";
       break;
     case "check":
       if (toCall > 0) fail("illegal", `you cannot check: there is ${fmt(toCall)} CHIP to call`);
-      s.act = "Parole";
+      s.act = "Check";
       break;
     case "call":
       if (toCall <= 0) fail("illegal", "there is nothing to call: check instead");
       amount = put(toCall);
-      s.act = s.st === "allin" ? "Tapis" : `Suit ${fmt(s.bet)}`;
+      s.act = s.st === "allin" ? "All-in" : `Call ${fmt(s.bet)}`;
       break;
     case "raise":
     case "allin": {
       const maxTo = s.bet + s.stack;
       if (action.a === "allin" && maxTo <= st.cur) {
         amount = put(s.stack);
-        s.act = "Tapis";
+        s.act = "All-in";
         break;
       }
       let to = action.a === "allin" ? maxTo : Math.floor(action.to);
@@ -515,7 +516,7 @@ function applyAction(ctx: Ctx, si: number, action: PkAction, source: string): vo
       amount = put(to - s.bet);
       if (inc >= st.minR) st.minR = inc;
       st.cur = s.bet;
-      s.act = s.st === "allin" ? `Tapis ${fmt(s.bet)}` : was === 0 ? `Mise ${fmt(s.bet)}` : `Relance à ${fmt(s.bet)}`;
+      s.act = s.st === "allin" ? `All-in ${fmt(s.bet)}` : was === 0 ? `Bet ${fmt(s.bet)}` : `Raise to ${fmt(s.bet)}`;
       if (inc >= st.minR || was === 0) {
         st.need = st.seats.flatMap((x, i) => (i !== si && x.st === "in" ? [i] : []));
       } else {
@@ -590,7 +591,6 @@ export function pkAct(stIn: PkState, peer: string, action: PkAction, now: number
   if (!["pre", "flop", "turn", "river"].includes(st.phase)) fail("wrong_phase", "no hand is being played right now; the next one starts shortly");
   if (st.turn !== si) fail("not_your_turn", "it is not your turn to act");
   if (st.seats[si]!.st !== "in") fail("not_your_turn", "you are not active in this hand");
-  if (now < st.lockUntil) fail("too_fast", "the previous action is still being shown; try again in a moment");
   recordDecision(ctx, si, action, "player");
   applyAction(ctx, si, action, "player");
   return ctx.finish();
@@ -660,8 +660,8 @@ function startHand(ctx: Ctx, hooks: PkHooks): boolean {
     s.act = label;
     s.ak += 1;
   };
-  post(sb, st.config.sb, "Petite blinde");
-  post(bb, st.config.bb, "Grosse blinde");
+  post(sb, st.config.sb, "Small blind");
+  post(bb, st.config.bb, "Big blind");
   st.cur = Math.max(st.seats[bb]!.bet, st.seats[sb]!.bet);
   const deck = st.deck;
   for (const i of elg) st.holes[i] = [drawCard(deck), drawCard(deck)];
@@ -813,8 +813,8 @@ function showdown(ctx: Ctx): void {
   }
   for (const i of alive) {
     const s = st.seats[i]!;
-    const name = handNameFr(ranks[i]!);
-    s.act = pay[i] ? `Gagne ${fmt(pay[i]!)} · ${name}` : name;
+    const name = handName(ranks[i]!);
+    s.act = pay[i] ? `Wins ${fmt(pay[i]!)} · ${name}` : name;
     s.ak += 1;
   }
   distribute(ctx, pay, rake, ranks);
@@ -842,7 +842,7 @@ function uncontested(ctx: Ctx): void {
     const matched = Math.min(others, st.seats[w]!.tot);
     rake = takeRake(st, others + matched);
     pay[w] = total - rake;
-    st.seats[w]!.act = `Gagne ${fmt(total - rake)}`;
+    st.seats[w]!.act = `Wins ${fmt(total - rake)}`;
     st.seats[w]!.ak += 1;
   }
   distribute(ctx, pay, rake, {});

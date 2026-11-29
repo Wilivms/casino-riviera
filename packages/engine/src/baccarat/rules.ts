@@ -1,7 +1,7 @@
 import { baccaratValue, rankIndex, type Card } from "../cards.js";
 
 export type Winner = "P" | "B" | "T";
-export const SPOTS = ["Player", "Banker", "Égalité", "Paire Player", "Paire Banker", "Dragon Player", "Dragon Banker"] as const;
+export const SPOTS = ["Player", "Banker", "Tie", "Player Pair", "Banker Pair", "Dragon Player", "Dragon Banker"] as const;
 export const SPOT_KEYS = ["player", "banker", "tie", "playerPair", "bankerPair", "dragonPlayer", "dragonBanker"] as const;
 export type SpotKey = (typeof SPOT_KEYS)[number];
 export const DRAGON_PAYS: Record<number, number> = { 9: 30, 8: 10, 7: 6, 6: 4, 5: 2, 4: 1 };

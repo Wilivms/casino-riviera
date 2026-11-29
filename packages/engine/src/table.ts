@@ -21,6 +21,7 @@ export interface Participant {
   idleRounds: number;
   endReason: string | null;
   botId: string | null;
+  memo?: Record<string, number>;
 }
 
 export interface AnimEvent {

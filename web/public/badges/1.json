@@ -1,0 +1,12 @@
+{
+  "name": "Insurance Refuser",
+  "symbol": "RVBDG",
+  "description": "Declined insurance ten times",
+  "image": "https://raw.githubusercontent.com/Wilivms/casino-riviera/main/web/public/badges/1.png",
+  "attributes": [
+    {
+      "trait_type": "badge_id",
+      "value": 1
+    }
+  ]
+}

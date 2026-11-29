@@ -150,7 +150,7 @@ describe("poker table", () => {
     const rest = deck.cards.slice(deck.pos).filter((c) => !used.has(c) && !board.includes(c));
     deck.cards = [...deck.cards.slice(0, deck.pos), rest[0]!, board[0]!, board[1]!, board[2]!, rest[1]!, board[3]!, rest[2]!, board[4]!, ...rest.slice(3)];
     for (let k = 0; k < 3; k++) {
-      run(r, h, 5_000, (s) => s.turn >= 0 && r.now >= s.lockUntil);
+      run(r, h, 5_000, (s) => s.turn >= 0);
       const peer = r.st.seats[r.st.turn]!.o as string;
       r.st = poker.pkAct(r.st, peer, { a: "allin" }, r.now).state;
     }
@@ -174,7 +174,7 @@ describe("poker table", () => {
     const h: poker.PkHooks = { ...hooks(), botDecide: (_s, c) => (c.toCall ? { a: "call" } : { a: "check" }), botFallback: () => ({ a: "check" }) };
     const r: Run = { st, now: 0, out: [], frames: [] };
     for (let i = 0; i < 40 && r.st.participants["agent:n"]?.status === "seated"; i++) {
-      run(r, h, 60_000, (s) => (s.turn >= 0 && s.seats[s.turn]!.o === "agent:n" && r.now >= s.lockUntil) || s.participants["agent:n"]?.status !== "seated");
+      run(r, h, 60_000, (s) => (s.turn >= 0 && s.seats[s.turn]!.o === "agent:n") || s.participants["agent:n"]?.status !== "seated");
       if (r.st.participants["agent:n"]?.status !== "seated") break;
       const me = r.st.turn;
       const lg = poker.legalActions(r.st, me);

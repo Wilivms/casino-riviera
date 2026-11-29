@@ -8,6 +8,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js",
+      "default": "./dist/client.js"
     }
   },
   "files": [
@@ -17,7 +22,10 @@
     "codegen": "tsx scripts/codegen.ts",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "bootstrap": "tsx --env-file=../../.env.local scripts/bootstrap.ts",
+    "smoke:vrf": "tsx --env-file=../../.env.local scripts/smoke-vrf.ts",
+    "house:withdraw": "tsx --env-file=../../.env.local scripts/house-withdraw.ts"
   },
   "dependencies": {
     "@riviera/engine": "workspace:*",
@@ -25,6 +33,8 @@
     "@solana-program/system": "0.16.0",
     "@solana-program/token-2022": "0.20.1",
     "@solana/kit": "8.6.0",
+    "@solana/kit-plugin-rpc": "0.23.0",
+    "@solana/kit-plugin-signer": "0.23.0",
     "@solana/program-client-core": "8.6.0"
   },
   "devDependencies": {

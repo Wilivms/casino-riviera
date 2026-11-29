@@ -1,0 +1,12 @@
+{
+  "name": "Banker Loyalist",
+  "symbol": "RVBDG",
+  "description": "Twenty coups betting only on Banker",
+  "image": "https://raw.githubusercontent.com/Wilivms/casino-riviera/main/web/public/badges/4.png",
+  "attributes": [
+    {
+      "trait_type": "badge_id",
+      "value": 4
+    }
+  ]
+}

@@ -15,6 +15,7 @@ export * from './handSettled.js';
 export * from './houseFunded.js';
 export * from './qualityRecorded.js';
 export * from './seatChanged.js';
+export * from './sessionProved.js';
 export * from './shuffleCommitted.js';
 export * from './shuffleRevealed.js';
 export * from './tableOpened.js';

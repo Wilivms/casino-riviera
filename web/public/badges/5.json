@@ -1,0 +1,12 @@
+{
+  "name": "Dragon Slayer",
+  "symbol": "RVBDG",
+  "description": "Hit a 30:1 Dragon Bonus",
+  "image": "https://raw.githubusercontent.com/Wilivms/casino-riviera/main/web/public/badges/5.png",
+  "attributes": [
+    {
+      "trait_type": "badge_id",
+      "value": 5
+    }
+  ]
+}

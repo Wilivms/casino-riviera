@@ -24,6 +24,10 @@ pub mod riviera {
         instructions::admin::handle_set_status(ctx, status)
     }
 
+    pub fn update_chip_uri(ctx: Context<UpdateChipUri>, uri: String) -> Result<()> {
+        instructions::admin::handle_update_chip_uri(ctx, uri)
+    }
+
     pub fn start_season(ctx: Context<StartSeason>, season: u16) -> Result<()> {
         instructions::admin::handle_start_season(ctx, season)
     }
@@ -78,6 +82,14 @@ pub mod riviera {
 
     pub fn leave_table(ctx: Context<LeaveTable>) -> Result<()> {
         instructions::tables::handle_leave_table(ctx)
+    }
+
+    pub fn cashout_player(ctx: Context<CashoutPlayer>) -> Result<()> {
+        instructions::tables::handle_cashout_player(ctx)
+    }
+
+    pub fn prove_session(ctx: Context<ProveSession>, nonce: [u8; 32]) -> Result<()> {
+        instructions::players::handle_prove_session(ctx, nonce)
     }
 
     pub fn force_leave_table(ctx: Context<ForceLeaveTable>) -> Result<()> {

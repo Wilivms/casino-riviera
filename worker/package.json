@@ -1,0 +1,26 @@
+{
+  "name": "@riviera/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx --env-file=../.env.local src/main.ts",
+    "bundle": "esbuild src/main.ts --bundle --platform=node --target=node24 --format=esm --outfile=dist/main.mjs --banner:js=\"import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.111",
+    "@riviera/bots": "workspace:*",
+    "@riviera/chain": "workspace:*",
+    "@riviera/db": "workspace:*",
+    "@riviera/engine": "workspace:*",
+    "@riviera/fair": "workspace:*",
+    "@riviera/runtime": "workspace:*",
+    "@solana/kit": "8.6.0",
+    "ai": "7.0.184"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

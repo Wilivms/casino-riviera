@@ -176,6 +176,10 @@ impl Env {
     }
 
     fn open_table(&mut self, table_id: u32, game: u8, rake_bps: u16, rake_cap: u64) -> (Pubkey, Pubkey) {
+        self.open_table_with(table_id, game, rake_bps, rake_cap, false)
+    }
+
+    fn open_table_with(&mut self, table_id: u32, game: u8, rake_bps: u16, rake_cap: u64, house_plays: bool) -> (Pubkey, Pubkey) {
         let table = pda(&[TABLE_SEED, &table_id.to_le_bytes()]);
         let escrow = pda(&[ESCROW_SEED, table.as_ref()]);
         let ix = Self::ix(
@@ -190,7 +194,7 @@ impl Env {
             },
             riviera::instruction::OpenTable {
                 table_id,
-                params: TableParams { game, max_seats: 5, min_buy_in: 1_000, max_buy_in: 1_000_000, rake_bps, rake_cap },
+                params: TableParams { game, max_seats: 5, min_buy_in: 1_000, max_buy_in: 1_000_000, rake_bps, rake_cap, house_plays },
             },
         );
         self.admin_send(&[ix]).unwrap();
@@ -710,4 +714,67 @@ fn seasons_advance_one_at_a_time() {
     env.admin_send(&[ok]).unwrap();
     let g: GlobalConfig = env.fetch(&env.global);
     assert_eq!(g.season, 2);
+}
+
+#[test]
+fn house_bots_can_play_poker_when_the_table_allows_it_and_the_chip_uri_can_move() {
+    let mut env = Env::new();
+    env.fund_house(SOL);
+    let (table, escrow) = env.open_table_with(9, GAME_POKER, 500, 600, true);
+    let a = env.user(3);
+    env.buy(&a, SOL).unwrap();
+    env.profile_for(&a);
+    env.join(&a, table, escrow, 40_000).unwrap();
+    let seed = [6u8; 32];
+    let shoe = env.commit(table, 1, &seed, 1);
+    let state: Shoe = env.fetch(&shoe);
+    env.set_slot_hash(state.commit_slot + 1, [2u8; 32]);
+    env.lock(table, shoe, None).unwrap();
+    env.settle(table, escrow, shoe, &[a.pubkey()], settle_args(1, vec![-3_000], 2_700, 300, Some(seed))).unwrap();
+    assert_eq!(env.token_balance(&escrow), 37_000);
+    assert_eq!(env.token_balance(&env.reserve), 100_000 + 3_000);
+
+    let uri = "https://casino-riviera.vercel.app/chip.json".to_string();
+    let ix = Env::ix(
+        riviera::accounts::UpdateChipUri { admin: env.admin.pubkey(), global: env.global, mint: env.mint, token_program: TOKEN_2022, system_program: SYSTEM },
+        riviera::instruction::UpdateChipUri { uri: uri.clone() },
+    );
+    env.admin_send(&[ix]).unwrap();
+    let mint = env.svm.get_account(&env.mint).unwrap();
+    assert!(String::from_utf8_lossy(&mint.data).contains(&uri));
+}
+
+#[test]
+fn the_house_can_cash_out_a_human_seat_and_sessions_are_proved_by_signature() {
+    let mut env = Env::new();
+    let (table, escrow) = env.open_table(5, GAME_BLACKJACK, 0, 0);
+    let alice = env.user(3);
+    env.buy(&alice, SOL).unwrap();
+    env.profile_for(&alice);
+    env.join(&alice, table, escrow, 30_000).unwrap();
+    let before = env.token_balance(&env.ata(&alice.pubkey()));
+    let ix = Env::ix(
+        riviera::accounts::CashoutPlayer {
+            admin: env.admin.pubkey(),
+            global: env.global,
+            table,
+            player: alice.pubkey(),
+            seat: pda(&[SEAT_SEED, table.as_ref(), alice.pubkey().as_ref()]),
+            mint: env.mint,
+            player_token: env.ata(&alice.pubkey()),
+            escrow,
+            token_program: TOKEN_2022,
+        },
+        riviera::instruction::CashoutPlayer {},
+    );
+    let mallory = env.user(1);
+    let mut forged = ix.clone();
+    forged.accounts[0].pubkey = mallory.pubkey();
+    assert!(env.send(&[forged], &[&mallory]).unwrap_err().contains("NotAdmin"));
+    env.admin_send(&[ix]).unwrap();
+    assert_eq!(env.token_balance(&env.ata(&alice.pubkey())), before + 30_000);
+    assert!(env.svm.get_account(&pda(&[SEAT_SEED, table.as_ref(), alice.pubkey().as_ref()])).map(|a| a.lamports == 0).unwrap_or(true));
+
+    let prove = Env::ix(riviera::accounts::ProveSession { player: alice.pubkey() }, riviera::instruction::ProveSession { nonce: [5; 32] });
+    env.send(&[prove], &[&alice]).unwrap();
 }

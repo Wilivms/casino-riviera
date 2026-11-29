@@ -17,3 +17,6 @@ test-ledger
 docs/hackathon/repos/
 .agents/
 .claude/skills/
+!worker/dist
+target-old.nosync
+.Rhistory

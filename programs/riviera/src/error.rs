@@ -56,7 +56,7 @@ pub enum RivieraError {
     ReserveInsufficient,
     #[msg("Rake is only allowed at poker tables and is capped at 10%")]
     InvalidRake,
-    #[msg("The house cannot be a counterparty at a poker table")]
+    #[msg("The house only plays at poker tables opened with house bots")]
     HouseAtPoker,
     #[msg("Force leave is only possible after ten minutes without settlement")]
     ForceLeaveTooEarly,

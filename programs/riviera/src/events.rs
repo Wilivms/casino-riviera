@@ -102,3 +102,10 @@ pub struct AgentRegistered {
     pub agent: Pubkey,
     pub agent_id: String,
 }
+
+#[event]
+pub struct SessionProved {
+    pub player: Pubkey,
+    pub nonce: [u8; 32],
+    pub slot: u64,
+}

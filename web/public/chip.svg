@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <circle cx="256" cy="256" r="248" fill="#19181c"/>
+  <g fill="#d9aa52">
+    <rect x="236" y="8" width="40" height="70" rx="8"/>
+    <rect x="236" y="434" width="40" height="70" rx="8"/>
+    <rect x="8" y="236" width="70" height="40" rx="8"/>
+    <rect x="434" y="236" width="70" height="40" rx="8"/>
+    <rect x="236" y="8" width="40" height="70" rx="8" transform="rotate(45 256 256)"/>
+    <rect x="236" y="434" width="40" height="70" rx="8" transform="rotate(45 256 256)"/>
+    <rect x="8" y="236" width="70" height="40" rx="8" transform="rotate(45 256 256)"/>
+    <rect x="434" y="236" width="70" height="40" rx="8" transform="rotate(45 256 256)"/>
+  </g>
+  <circle cx="256" cy="256" r="170" fill="#0f5c3a" stroke="#d9aa52" stroke-width="10"/>
+  <circle cx="256" cy="256" r="146" fill="none" stroke="#f3d48c" stroke-width="3" stroke-dasharray="10 12"/>
+  <text x="256" y="236" text-anchor="middle" font-family="Georgia, serif" font-size="58" fill="#f3d48c" font-weight="bold">RIVIERA</text>
+  <text x="256" y="312" text-anchor="middle" font-family="Georgia, serif" font-size="78" fill="#ffffff" font-weight="bold">CHIP</text>
+</svg>

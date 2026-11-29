@@ -102,7 +102,7 @@ describe("baccarat table", () => {
     for (let coup = 0; coup < 3; coup++) {
       tick(10_000, (s) => s.phase === "betting" && s.opened);
       st = bacc.bcAct(st, "agent:a", { a: "place", bets: [1000, 0, 0, 0, 0, 0, 0] }, now).state;
-      expect(() => bacc.bcAct(st, "agent:b", { a: "place", bets: [0, 0, 60_000, 0, 0, 0, 0] }, now)).toThrow(/limit on Égalité is 500/);
+      expect(() => bacc.bcAct(st, "agent:b", { a: "place", bets: [0, 0, 60_000, 0, 0, 0, 0] }, now)).toThrow(/limit on Tie is 500/);
       st = bacc.bcAct(st, "agent:b", { a: "place", bets: [0, 1000, 100, 0, 0, 0, 0] }, now).state;
       tick(30_000, (s) => s.phase === "done");
       expect(st.res).not.toBeNull();
