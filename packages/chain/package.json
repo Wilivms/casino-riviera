@@ -26,7 +26,8 @@
     "bootstrap": "tsx --env-file=../../.env.local scripts/bootstrap.ts",
     "smoke:vrf": "tsx --env-file=../../.env.local scripts/smoke-vrf.ts",
     "house:withdraw": "tsx --env-file=../../.env.local scripts/house-withdraw.ts",
-    "update-uri": "tsx --env-file=../../.env.local scripts/update-uri.ts"
+    "update-uri": "tsx --env-file=../../.env.local scripts/update-uri.ts",
+    "smoke:surfpool": "SOLANA_RPC_URL=http://127.0.0.1:8899 SOLANA_WS_URL=ws://127.0.0.1:8900 ORAO_VRF_ENABLED=false tsx --env-file=../../.env.local scripts/smoke-vrf.ts"
   },
   "dependencies": {
     "@riviera/engine": "workspace:*",
