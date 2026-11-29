@@ -1,0 +1,13 @@
+target
+target-old.nosync
+node_modules
+**/node_modules
+.anchor
+docs/hackathon
+programs/riviera/tests/fixtures
+.agents
+.claude
+**/.next
+**/dist
+!worker/dist
+!packages/*/src
