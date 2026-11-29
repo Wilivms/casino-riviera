@@ -25,7 +25,8 @@
     "test": "vitest run",
     "bootstrap": "tsx --env-file=../../.env.local scripts/bootstrap.ts",
     "smoke:vrf": "tsx --env-file=../../.env.local scripts/smoke-vrf.ts",
-    "house:withdraw": "tsx --env-file=../../.env.local scripts/house-withdraw.ts"
+    "house:withdraw": "tsx --env-file=../../.env.local scripts/house-withdraw.ts",
+    "update-uri": "tsx --env-file=../../.env.local scripts/update-uri.ts"
   },
   "dependencies": {
     "@riviera/engine": "workspace:*",
