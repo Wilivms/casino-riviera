@@ -1,0 +1,19 @@
+.env*
+!.env.example
+node_modules
+.DS_Store
+dist
+coverage
+target
+.anchor
+test-ledger
+.surfpool
+.vercel
+.next
+*.tsbuildinfo
+**/*-keypair.json
+
+# reproducible from docs/hackathon/hackathon-dev3pack.zip and skills-lock.json
+docs/hackathon/repos/
+.agents/
+.claude/skills/

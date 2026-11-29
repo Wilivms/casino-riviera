@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "solana-mcp": {
+      "type": "http",
+      "url": "https://mcp.solana.com/mcp"
+    },
+    "pollar-mcp": {
+      "type": "http",
+      "url": "https://mcp.api.pollar.xyz/mcp"
+    }
+  }
+}
