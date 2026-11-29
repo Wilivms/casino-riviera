@@ -8,6 +8,3 @@ programs/riviera/tests/fixtures
 .agents
 .claude
 **/.next
-**/dist
-!worker/dist
-!packages/*/src
