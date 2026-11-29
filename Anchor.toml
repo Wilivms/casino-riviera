@@ -1,0 +1,23 @@
+skip_local_validator = true
+
+[toolchain]
+anchor_version = "1.2.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+riviera = "5ufpVWpRqqbW4TWV7opq9mctpNEyKhMBFDCTB9NoS8TG"
+
+[programs.devnet]
+riviera = "5ufpVWpRqqbW4TWV7opq9mctpNEyKhMBFDCTB9NoS8TG"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/house.json"
+
+[scripts]
+test = "cargo test -p riviera"
+
+[hooks]
